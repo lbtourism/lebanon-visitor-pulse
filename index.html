@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lebanon Visitor Spending Pulse | استمارة قياس إنفاق الزوار</title>
+  <style>
+    :root { --navy:#0f2942; --teal:#0f766e; --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:var(--bg); margin:0; padding:20px; color:#0f172a; }
+    .wrap { max-width:740px; margin:auto; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; box-shadow:0 6px 24px rgba(15,41,66,.06); }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px; }
+    h1 { font-size:1.25rem; margin:0; color:var(--navy); }
+    .sub { font-size:.9rem; color:#475569; margin-top:4px; }
+    .btn-lang { border:1px solid var(--navy); background:#fff; color:var(--navy); padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:600; }
+    .q { margin-bottom:18px; }
+    label.title { display:block; font-weight:700; margin-bottom:8px; color:var(--navy); }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip input { display:none; }
+    .chip span { display:inline-block; padding:8px 14px; border:1px solid var(--border); border-radius:999px; cursor:pointer; font-size:.92rem; }
+    .chip input:checked + span { background:var(--navy); color:#fff; border-color:var(--navy); }
+    select, input[type="number"], input[type="text"] { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:.95rem; box-sizing:border-box; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .cats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .submit { width:100%; background:var(--teal); color:#fff; border:none; padding:13px; border-radius:10px; font-size:1rem; font-weight:700; cursor:pointer; }
+    .msg { margin-top:14px; padding:12px; border-radius:8px; display:none; font-weight:600; }
+    .ok { background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; }
+    .err { background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
+    @media (max-width:600px){ .grid2, .cats { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 id="t_title">استمارة قياس إنفاق الزوار — لبنان</h1>
+        <div class="sub" id="t_sub">سرّية ومجهولة الهوية • أقل من دقيقة واحدة</div>
+      </div>
+      <button type="button" class="btn-lang" id="langBtn">English</button>
+    </div>
+
+    <form id="pulseForm">
+      <div class="q">
+        <label class="title" id="q_profile">1. صفتك في هذه الزيارة</label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="profile" value="Foreign Tourist" required><span data-ar="سائح أجنبي" data-en="Foreign Tourist">سائح أجنبي</span></label>
+          <label class="chip"><input type="radio" name="profile" value="Lebanese Diaspora"><span data-ar="مغترب لبناني" data-en="Lebanese Diaspora">مغترب لبناني</span></label>
+          <label class="chip"><input type="radio" name="profile" value="Business"><span data-ar="عمل / مؤتمرات" data-en="Business">عمل / مؤتمرات</span></label>
+        </div>
+      </div>
+
+      <div class="q grid2">
+        <div>
+          <label class="title" id="q_nat">2. الجنسية (مطابقة لمرجع الوافدين)</label>
+          <select name="nationality" required>
+            <option value="">— اختر / Select —</option>
+            <option value="ARGENTNA">ARGENTNA / الأرجنتين</option>
+            <option value="BRAZIL">BRAZIL / البرازيل</option>
+            <option value="CANADA">CANADA / كندا</option>
+            <option value="COLOMBIA">COLOMBIA / كولومبيا</option>
+            <option value="EGYPT">EGYPT / مصر</option>
+            <option value="ENGLAND">ENGLAND / بريطانيا</option>
+            <option value="FRANCE">FRANCE / فرنسا</option>
+            <option value="GERMANY">GERMANY / ألمانيا</option>
+            <option value="HOLLAND">HOLLAND / هولندا</option>
+            <option value="IRAQ">IRAQ / العراق</option>
+            <option value="ITALY">ITALY / إيطاليا</option>
+            <option value="JORDAN">JORDAN / الأردن</option>
+            <option value="KUWAIT">KUWAIT / الكويت</option>
+            <option value="MAROC">MAROC / المغرب</option>
+            <option value="MEXICO">MEXICO / المكسيك</option>
+            <option value="QATAR">QATAR / قطر</option>
+            <option value="SAUDI ARABIA">SAUDI ARABIA / السعودية</option>
+            <option value="SPAIN">SPAIN / إسبانيا</option>
+            <option value="SWEEDEN">SWEEDEN / السويد</option>
+            <option value="SWITZERLAND">SWITZERLAND / سويسرا</option>
+            <option value="TUNISIA">TUNISIA / تونس</option>
+            <option value="TURKEY">TURKEY / تركيا</option>
+            <option value="UNITED EMIRATES">UNITED EMIRATES / الإمارات</option>
+            <option value="UNITED STATES">UNITED STATES / الولايات المتحدة</option>
+            <option value="VENEZUELA">VENEZUELA / فنزويلا</option>
+          </select>
+        </div>
+        <div>
+          <label class="title" id="q_res">3. بلد الإقامة الحالي</label>
+          <input type="text" name="residence" placeholder="مثال: UAE, France, Lebanon..." required />
+        </div>
+      </div>
+
+      <div class="q grid2">
+        <div>
+          <label class="title" id="q_nights">4. عدد الليالي في لبنان</label>
+          <input type="number" name="nights" min="1" max="365" value="4" required />
+        </div>
+        <div>
+          <label class="title" id="q_people">5. عدد الأشخاص المشمولين بالإنفاق</label>
+          <input type="number" name="people" min="1" max="20" value="1" required />
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="title" id="q_total">6. الإنفاق الإجمالي التقريبي للرحلة (USD)</label>
+        <input type="number" name="total_spend_usd" min="0" step="1" placeholder="مثال: 600" required />
+      </div>
+
+      <div class="q">
+        <label class="title" id="q_cats">7. تفصيل تقريبي (اختياري — USD)</label>
+        <div class="cats">
+          <input type="number" name="spend_hotel" min="0" placeholder="الإقامة / Hotel" />
+          <input type="number" name="spend_food" min="0" placeholder="المطاعم / Dining" />
+          <input type="number" name="spend_transport" min="0" placeholder="المواصلات / Transport" />
+          <input type="number" name="spend_shopping_fun" min="0" placeholder="تسوق وترفيه / Shopping & Fun" />
+        </div>
+      </div>
+
+      <div class="q grid2">
+        <div>
+          <label class="title" id="q_pay">8. طريقة الدفع الغالبة</label>
+          <select name="payment">
+            <option value="Cash">نقداً / Cash</option>
+            <option value="Card">بطاقة / Card</option>
+            <option value="Mixed">مزيج / Mixed</option>
+          </select>
+        </div>
+        <div>
+          <label class="title" id="q_val">9. تقييم القيمة مقابل السعر</label>
+          <select name="value_rating">
+            <option value="5">ممتاز / Excellent</option>
+            <option value="4">جيد / Good</option>
+            <option value="3">مقبول / Fair</option>
+            <option value="2">مرتفع الكلفة / Expensive</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="submit" id="btn_submit">إرسال الاستمارة | Submit</button>
+      <div id="msg" class="msg"></div>
+    </form>
+  </div>
+
+  <script>
+    // ضع هنا رابط Web App الخاص بـ Google Apps Script بعد نشره
+    const ENDPOINT_URL = "PASTE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    let isEn = false;
+    const langBtn = document.getElementById("langBtn");
+    langBtn.addEventListener("click", () => {
+      isEn = !isEn;
+      document.documentElement.lang = isEn ? "en" : "ar";
+      document.documentElement.dir = isEn ? "ltr" : "rtl";
+      langBtn.textContent = isEn ? "العربية" : "English";
+      document.getElementById("t_title").textContent = isEn ? "Lebanon Visitor Spending Pulse" : "استمارة قياس إنفاق الزوار — لبنان";
+      document.getElementById("t_sub").textContent = isEn ? "Anonymous & confidential • Under 1 minute" : "سرّية ومجهولة الهوية • أقل من دقيقة واحدة";
+      document.getElementById("q_profile").textContent = isEn ? "1. Visit Profile" : "1. صفتك في هذه الزيارة";
+      document.getElementById("q_nat").textContent = isEn ? "2. Nationality (Matches Arrivals_Ref)" : "2. الجنسية (مطابقة لمرجع الوافدين)";
+      document.getElementById("q_res").textContent = isEn ? "3. Country of Residence" : "3. بلد الإقامة الحالي";
+      document.getElementById("q_nights").textContent = isEn ? "4. Nights in Lebanon" : "4. عدد الليالي في لبنان";
+      document.getElementById("q_people").textContent = isEn ? "5. People Covered" : "5. عدد الأشخاص المشمولين بالإنفاق";
+      document.getElementById("q_total").textContent = isEn ? "6. Estimated Total Trip Spend (USD)" : "6. الإنفاق الإجمالي التقريبي للرحلة (USD)";
+      document.getElementById("q_cats").textContent = isEn ? "7. Optional Breakdown (USD)" : "7. تفصيل تقريبي (اختياري — USD)";
+      document.getElementById("q_pay").textContent = isEn ? "8. Primary Payment Method" : "8. طريقة الدفع الغالبة";
+      document.getElementById("q_val").textContent = isEn ? "9. Value for Money" : "9. تقييم القيمة مقابل السعر";
+      document.getElementById("btn_submit").textContent = isEn ? "Submit" : "إرسال الاستمارة | Submit";
+      document.querySelectorAll(".chip span").forEach(el => {
+        el.textContent = isEn ? el.dataset.en : el.dataset.ar;
+      });
+    });
+
+    const form = document.getElementById("pulseForm");
+    const msg = document.getElementById("msg");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const payload = Object.fromEntries(fd.entries());
+      payload.submitted_at = new Date().toISOString();
+
+      try {
+        await fetch(ENDPOINT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        msg.className = "msg ok";
+        msg.style.display = "block";
+        msg.textContent = isEn ? "Thank you! Your response has been recorded." : "شكراً لك! تم تسجيل إجابتك بنجاح.";
+        form.reset();
+      } catch (err) {
+        msg.className = "msg err";
+        msg.style.display = "block";
+        msg.textContent = isEn ? "Submission error. Please try again." : "حدث خطأ أثناء الإرسال، يرجى المحاولة مجدداً.";
+      }
+    });
+  </script>
+</body>
+</html>
