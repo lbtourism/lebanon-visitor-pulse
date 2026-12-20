@@ -7,13 +7,14 @@
   <style>
     :root { --navy:#0f2942; --teal:#0f766e; --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; }
     body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:var(--bg); margin:0; padding:20px; color:#0f172a; }
-    .wrap { max-width:740px; margin:auto; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; box-shadow:0 6px 24px rgba(15,41,66,.06); }
+    .wrap { max-width:760px; margin:auto; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; box-shadow:0 6px 24px rgba(15,41,66,.06); }
     .top { display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px; }
     h1 { font-size:1.25rem; margin:0; color:var(--navy); }
     .sub { font-size:.9rem; color:#475569; margin-top:4px; }
     .btn-lang { border:1px solid var(--navy); background:#fff; color:var(--navy); padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:600; }
     .q { margin-bottom:18px; }
     label.title { display:block; font-weight:700; margin-bottom:8px; color:var(--navy); }
+    .hint { font-size:.84rem; color:#64748b; margin-bottom:8px; }
     .chips { display:flex; flex-wrap:wrap; gap:8px; }
     .chip input { display:none; }
     .chip span { display:inline-block; padding:8px 14px; border:1px solid var(--border); border-radius:999px; cursor:pointer; font-size:.92rem; }
@@ -21,6 +22,7 @@
     select, input[type="number"], input[type="text"] { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:.95rem; box-sizing:border-box; }
     .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     .cats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .calc-box { margin-top:12px; background:#f1f5f9; border:1px solid var(--border); border-radius:10px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; font-weight:700; color:var(--navy); }
     .submit { width:100%; background:var(--teal); color:#fff; border:none; padding:13px; border-radius:10px; font-size:1rem; font-weight:700; cursor:pointer; }
     .msg { margin-top:14px; padding:12px; border-radius:8px; display:none; font-weight:600; }
     .ok { background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; }
@@ -98,23 +100,25 @@
       </div>
 
       <div class="q">
-        <label class="title" id="q_total">6. الإنفاق الإجمالي التقريبي للرحلة (USD)</label>
-        <input type="number" name="total_spend_usd" min="0" step="1" placeholder="مثال: 600" required />
-      </div>
-
-      <div class="q">
-        <label class="title" id="q_cats">7. تفصيل تقريبي (اختياري — USD)</label>
+        <label class="title" id="q_cats">6. تفصيل الإنفاق للرحلة (USD)</label>
+        <div class="hint" id="h_cats">أدخل 0 أو اترك الخانة فارغة إذا لم تنفق في هذا البند. يُحسب الإجمالي تلقائياً من البنود.</div>
         <div class="cats">
-          <input type="number" name="spend_hotel" min="0" placeholder="الإقامة / Hotel" />
-          <input type="number" name="spend_food" min="0" placeholder="المطاعم / Dining" />
-          <input type="number" name="spend_transport" min="0" placeholder="المواصلات / Transport" />
-          <input type="number" name="spend_shopping_fun" min="0" placeholder="تسوق وترفيه / Shopping & Fun" />
+          <input type="number" class="spend-field" name="spend_accommodation" min="0" step="1" placeholder="الإقامة / Accommodation" />
+          <input type="number" class="spend-field" name="spend_food_beverage" min="0" step="1" placeholder="الأغذية والمشروبات / Food & Beverage" />
+          <input type="number" class="spend-field" name="spend_local_transport" min="0" step="1" placeholder="النقل المحلي / Local Transport" />
+          <input type="number" class="spend-field" name="spend_recreation_culture" min="0" step="1" placeholder="الثقافة والترفيه / Recreation & Culture" />
+          <input type="number" class="spend-field" name="spend_shopping_goods" min="0" step="1" placeholder="التسوق والسلع / Shopping & Goods" />
+          <input type="number" class="spend-field" name="spend_other" min="0" step="1" placeholder="نفقات أخرى / Other Expenses" />
+        </div>
+        <div class="calc-box">
+          <span id="lbl_calc">المجموع التلقائي للبنود (USD)</span>
+          <span id="calc_total">$0</span>
         </div>
       </div>
 
       <div class="q grid2">
         <div>
-          <label class="title" id="q_pay">8. طريقة الدفع الغالبة</label>
+          <label class="title" id="q_pay">7. طريقة الدفع الغالبة</label>
           <select name="payment">
             <option value="Cash">نقداً / Cash</option>
             <option value="Card">بطاقة / Card</option>
@@ -122,7 +126,7 @@
           </select>
         </div>
         <div>
-          <label class="title" id="q_val">9. تقييم القيمة مقابل السعر</label>
+          <label class="title" id="q_val">8. تقييم القيمة مقابل السعر</label>
           <select name="value_rating">
             <option value="5">ممتاز / Excellent</option>
             <option value="4">جيد / Good</option>
@@ -138,11 +142,24 @@
   </div>
 
   <script>
-    // ضع هنا رابط Web App الخاص بـ Google Apps Script بعد نشره
-    const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbz1DL7O5_PLy1ih3AQHL6F_xqOUnfASyOR2jovpvH8kmhVpZ3tTn5QNVDvR784qFQjfdQ/exec";
+    const ENDPOINT_URL = "PASTE_APPS_SCRIPT_WEB_APP_URL_HERE";
 
     let isEn = false;
     const langBtn = document.getElementById("langBtn");
+    const spendFields = Array.from(document.querySelectorAll(".spend-field"));
+    const calcTotalEl = document.getElementById("calc_total");
+
+    function updateCalculatedTotal() {
+      const sum = spendFields.reduce((acc, inp) => {
+        const v = parseFloat(inp.value);
+        return acc + (Number.isFinite(v) && v > 0 ? v : 0);
+      }, 0);
+      calcTotalEl.textContent = "$" + sum.toLocaleString("en-US", { maximumFractionDigits: 0 });
+      return sum;
+    }
+
+    spendFields.forEach(inp => inp.addEventListener("input", updateCalculatedTotal));
+
     langBtn.addEventListener("click", () => {
       isEn = !isEn;
       document.documentElement.lang = isEn ? "en" : "ar";
@@ -155,10 +172,11 @@
       document.getElementById("q_res").textContent = isEn ? "3. Country of Residence" : "3. بلد الإقامة الحالي";
       document.getElementById("q_nights").textContent = isEn ? "4. Nights in Lebanon" : "4. عدد الليالي في لبنان";
       document.getElementById("q_people").textContent = isEn ? "5. People Covered" : "5. عدد الأشخاص المشمولين بالإنفاق";
-      document.getElementById("q_total").textContent = isEn ? "6. Estimated Total Trip Spend (USD)" : "6. الإنفاق الإجمالي التقريبي للرحلة (USD)";
-      document.getElementById("q_cats").textContent = isEn ? "7. Optional Breakdown (USD)" : "7. تفصيل تقريبي (اختياري — USD)";
-      document.getElementById("q_pay").textContent = isEn ? "8. Primary Payment Method" : "8. طريقة الدفع الغالبة";
-      document.getElementById("q_val").textContent = isEn ? "9. Value for Money" : "9. تقييم القيمة مقابل السعر";
+      document.getElementById("q_cats").textContent = isEn ? "6. Trip Spending Breakdown (USD)" : "6. تفصيل الإنفاق للرحلة (USD)";
+      document.getElementById("h_cats").textContent = isEn ? "Enter 0 or leave blank if none. Total is computed automatically." : "أدخل 0 أو اترك الخانة فارغة إذا لم تنفق في هذا البند. يُحسب الإجمالي تلقائياً من البنود.";
+      document.getElementById("lbl_calc").textContent = isEn ? "Auto-Computed Total (USD)" : "المجموع التلقائي للبنود (USD)";
+      document.getElementById("q_pay").textContent = isEn ? "7. Primary Payment Method" : "7. طريقة الدفع الغالبة";
+      document.getElementById("q_val").textContent = isEn ? "8. Value for Money" : "8. تقييم القيمة مقابل السعر";
       document.getElementById("btn_submit").textContent = isEn ? "Submit" : "إرسال الاستمارة | Submit";
       document.querySelectorAll(".chip span").forEach(el => {
         el.textContent = isEn ? el.dataset.en : el.dataset.ar;
@@ -169,8 +187,17 @@
     const msg = document.getElementById("msg");
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const total = updateCalculatedTotal();
+      if (total <= 0) {
+        msg.className = "msg err";
+        msg.style.display = "block";
+        msg.textContent = isEn ? "Please enter spending in at least one category." : "يرجى إدخال قيمة في بند إنفاق واحد على الأقل.";
+        return;
+      }
+
       const fd = new FormData(form);
       const payload = Object.fromEntries(fd.entries());
+      payload.computed_total_spend_usd = total;
       payload.submitted_at = new Date().toISOString();
 
       try {
@@ -184,6 +211,7 @@
         msg.style.display = "block";
         msg.textContent = isEn ? "Thank you! Your response has been recorded." : "شكراً لك! تم تسجيل إجابتك بنجاح.";
         form.reset();
+        updateCalculatedTotal();
       } catch (err) {
         msg.className = "msg err";
         msg.style.display = "block";
