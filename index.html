@@ -52,7 +52,7 @@
 
       <div class="q grid2">
         <div>
-          <label class="title" id="q_nat">2. الجنسية (مطابقة لمرجع الوافدين)</label>
+          <label class="title" id="q_nat">2. الجنسية</label>
           <select name="nationality" required>
             <option value="">— اختر / Select —</option>
             <option value="ARGENTNA">ARGENTNA / الأرجنتين</option>
@@ -119,10 +119,11 @@
       <div class="q grid2">
         <div>
           <label class="title" id="q_pay">7. طريقة الدفع الغالبة</label>
-          <select name="payment">
-            <option value="Cash">نقداً / Cash</option>
-            <option value="Card">بطاقة / Card</option>
-            <option value="Mixed">مزيج / Mixed</option>
+          <select name="payment" id="paymentSelect">
+            <option value="Cash" data-ar="نقداً / Cash" data-en="Cash">نقداً / Cash</option>
+            <option value="Card" data-ar="بطاقة / Card" data-en="Card">بطاقة / Card</option>
+            <option value="Mixed" data-ar="مزيج / Mixed" data-en="Mixed">مزيج / Mixed</option>
+            <option value="وسيلة دفع أخرى" data-ar="وسيلة دفع أخرى / Other" data-en="Other payment method">وسيلة دفع أخرى / Other</option>
           </select>
         </div>
         <div>
@@ -168,7 +169,7 @@
       document.getElementById("t_title").textContent = isEn ? "Lebanon Visitor Spending Pulse" : "استمارة قياس إنفاق الزوار — لبنان";
       document.getElementById("t_sub").textContent = isEn ? "Anonymous & confidential • Under 1 minute" : "سرّية ومجهولة الهوية • أقل من دقيقة واحدة";
       document.getElementById("q_profile").textContent = isEn ? "1. Visit Profile" : "1. صفتك في هذه الزيارة";
-      document.getElementById("q_nat").textContent = isEn ? "2. Nationality (Matches Arrivals_Ref)" : "2. الجنسية (مطابقة لمرجع الوافدين)";
+      document.getElementById("q_nat").textContent = isEn ? "2. Nationality" : "2. الجنسية";
       document.getElementById("q_res").textContent = isEn ? "3. Country of Residence" : "3. بلد الإقامة الحالي";
       document.getElementById("q_nights").textContent = isEn ? "4. Nights in Lebanon" : "4. عدد الليالي في لبنان";
       document.getElementById("q_people").textContent = isEn ? "5. People Covered" : "5. عدد الأشخاص المشمولين بالإنفاق";
@@ -180,6 +181,11 @@
       document.getElementById("btn_submit").textContent = isEn ? "Submit" : "إرسال الاستمارة | Submit";
       document.querySelectorAll(".chip span").forEach(el => {
         el.textContent = isEn ? el.dataset.en : el.dataset.ar;
+      });
+      document.querySelectorAll("#paymentSelect option").forEach(opt => {
+        if (opt.dataset.ar && opt.dataset.en) {
+          opt.textContent = isEn ? opt.dataset.en : opt.dataset.ar;
+        }
       });
     });
 
