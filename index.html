@@ -8,9 +8,10 @@
     :root { --navy:#0f2942; --teal:#0f766e; --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; }
     body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:var(--bg); margin:0; padding:20px; color:#0f172a; }
     .wrap { max-width:760px; margin:auto; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; box-shadow:0 6px 24px rgba(15,41,66,.06); }
-    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:14px; }
     h1 { font-size:1.25rem; margin:0; color:var(--navy); }
     .sub { font-size:.9rem; color:#475569; margin-top:4px; }
+    .notice { background:#f0fdfa; border:1px solid #99f6e4; color:#0f2942; border-radius:10px; padding:10px 14px; font-size:.9rem; margin-bottom:18px; line-height:1.5; }
     .btn-lang { border:1px solid var(--navy); background:#fff; color:var(--navy); padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:600; }
     .q { margin-bottom:18px; }
     label.title { display:block; font-weight:700; margin-bottom:8px; color:var(--navy); }
@@ -38,6 +39,10 @@
         <div class="sub" id="t_sub">سرّية ومجهولة الهوية • أقل من دقيقة واحدة</div>
       </div>
       <button type="button" class="btn-lang" id="langBtn">English</button>
+    </div>
+
+    <div class="notice" id="t_notice">
+      يُرجى أن يملأ الاستمارة <strong>شخص واحد فقط</strong> عن كل مجموعة/عائلة تتشارك المصاريف، وأن يشمل الإنفاق المصاريف <strong>داخل لبنان فقط</strong> (مع استثناء تذاكر السفر الدولية).
     </div>
 
     <form id="pulseForm">
@@ -94,13 +99,13 @@
           <input type="number" name="nights" min="1" max="365" value="4" required />
         </div>
         <div>
-          <label class="title" id="q_people">5. عدد الأشخاص المشمولين بالإنفاق</label>
+          <label class="title" id="q_people">5. عدد الأشخاص المشمولين بالإنفاق (بما فيهم أنت)</label>
           <input type="number" name="people" min="1" max="20" value="1" required />
         </div>
       </div>
 
       <div class="q">
-        <label class="title" id="q_cats">6. تفصيل الإنفاق للرحلة (USD)</label>
+        <label class="title" id="q_cats">6. تفصيل الإنفاق للرحلة داخل لبنان (USD)</label>
         <div class="hint" id="h_cats">أدخل 0 أو اترك الخانة فارغة إذا لم تنفق في هذا البند. يُحسب الإجمالي تلقائياً من البنود.</div>
         <div class="cats">
           <input type="number" class="spend-field" name="spend_accommodation" min="0" step="1" placeholder="الإقامة / Accommodation" />
@@ -168,12 +173,15 @@
       langBtn.textContent = isEn ? "العربية" : "English";
       document.getElementById("t_title").textContent = isEn ? "Lebanon Visitor Spending Pulse" : "استمارة قياس إنفاق الزوار — لبنان";
       document.getElementById("t_sub").textContent = isEn ? "Anonymous & confidential • Under 1 minute" : "سرّية ومجهولة الهوية • أقل من دقيقة واحدة";
+      document.getElementById("t_notice").innerHTML = isEn
+        ? "Please submit <strong>only once per travel party/family</strong> sharing expenses, and report spending <strong>inside Lebanon only</strong> (excluding international airfares)."
+        : "يُرجى أن يملأ الاستمارة <strong>شخص واحد فقط</strong> عن كل مجموعة/عائلة تتشارك المصاريف، وأن يشمل الإنفاق المصاريف <strong>داخل لبنان فقط</strong> (مع استثناء تذاكر السفر الدولية).";
       document.getElementById("q_profile").textContent = isEn ? "1. Visit Profile" : "1. صفتك في هذه الزيارة";
       document.getElementById("q_nat").textContent = isEn ? "2. Nationality" : "2. الجنسية";
       document.getElementById("q_res").textContent = isEn ? "3. Country of Residence" : "3. بلد الإقامة الحالي";
       document.getElementById("q_nights").textContent = isEn ? "4. Nights in Lebanon" : "4. عدد الليالي في لبنان";
-      document.getElementById("q_people").textContent = isEn ? "5. People Covered" : "5. عدد الأشخاص المشمولين بالإنفاق";
-      document.getElementById("q_cats").textContent = isEn ? "6. Trip Spending Breakdown (USD)" : "6. تفصيل الإنفاق للرحلة (USD)";
+      document.getElementById("q_people").textContent = isEn ? "5. People Covered (Including You)" : "5. عدد الأشخاص المشمولين بالإنفاق (بما فيهم أنت)";
+      document.getElementById("q_cats").textContent = isEn ? "6. Trip Spending Inside Lebanon (USD)" : "6. تفصيل الإنفاق للرحلة داخل لبنان (USD)";
       document.getElementById("h_cats").textContent = isEn ? "Enter 0 or leave blank if none. Total is computed automatically." : "أدخل 0 أو اترك الخانة فارغة إذا لم تنفق في هذا البند. يُحسب الإجمالي تلقائياً من البنود.";
       document.getElementById("lbl_calc").textContent = isEn ? "Auto-Computed Total (USD)" : "المجموع التلقائي للبنود (USD)";
       document.getElementById("q_pay").textContent = isEn ? "7. Primary Payment Method" : "7. طريقة الدفع الغالبة";
